@@ -356,6 +356,7 @@ select {
 }
 
 .price { font-size: 18px; font-weight: 800; }
+
 .old-price {
     font-size: 12px;
     color: var(--muted);
@@ -381,6 +382,145 @@ select {
     padding: 50px;
     color: var(--muted);
 }
+
+/* MY ORDERS */
+.orders-section {
+    margin: 45px 0 10px;
+    scroll-margin-top: 100px;
+}
+
+.orders-list {
+    display: grid;
+    gap: 15px;
+}
+
+.order-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-id { font-weight: 800; }
+
+.order-date {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.status-pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #fff0cf;
+    color: #875600;
+}
+
+.status-pill.delivered {
+    background: #dff5e5;
+    color: #176b45;
+}
+
+.order-products {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.order-products img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.order-product-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-product-text strong {
+    display: block;
+    font-size: 13px;
+}
+
+.order-product-text span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.order-total { font-weight: 800; }
+
+.order-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.order-action {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.order-action.primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.order-empty {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+}
+
+.order-progress {
+    display: flex;
+    gap: 5px;
+    margin-top: 13px;
+}
+
+.order-progress span {
+    height: 5px;
+    flex: 1;
+    border-radius: 5px;
+    background: var(--border);
+}
+
+.order-progress span.done { background: var(--green); }
 
 .promo {
     margin-top: 45px;
@@ -430,7 +570,6 @@ footer p {
 }
 
 /* CART DRAWER */
-
 .overlay {
     position: fixed;
     inset: 0;
@@ -549,7 +688,6 @@ footer p {
 }
 
 /* CHECKOUT MODAL */
-
 .modal {
     position: fixed;
     inset: 0;
@@ -661,6 +799,7 @@ footer p {
         <div class="nav-actions">
             <button class="icon-btn" onclick="toggleDark()" title="Dark mode">◐</button>
             <button class="icon-btn" onclick="showWishlist()" title="Wishlist">♡</button>
+            <button class="icon-btn" onclick="scrollToOrders()" title="My Orders">📦 Orders</button>
             <button class="cart-btn" onclick="openCart()">
                 🛒 Cart <span id="cartCount">0</span>
             </button>
@@ -746,6 +885,16 @@ footer p {
     </div>
 
     <div class="products" id="productGrid"></div>
+</section>
+
+<section class="orders-section" id="myOrders">
+    <div class="section-head">
+        <div>
+            <h2>📦 My Orders</h2>
+            <p>View the items you ordered and check their delivery status.</p>
+        </div>
+    </div>
+    <div class="orders-list" id="ordersList"></div>
 </section>
 
 <section class="promo">
@@ -934,11 +1083,37 @@ const products = [
         id:20, name:"Fresh Cucumber", category:"Vegetables",
         price:35, old:45, unit:"500 g", rating:4.5,
         image:"https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600"
+    },
+    {
+        id:21, name:"Fresh Mangoes", category:"Fruits",
+        price:110, old:135, unit:"1 kg", rating:4.8,
+        image:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600"
+    },
+    {
+        id:22, name:"Fresh Watermelon", category:"Fruits",
+        price:55, old:70, unit:"1 piece", rating:4.7,
+        image:"https://images.unsplash.com/photo-1563114773-84221bd62daa?w=600"
+    },
+    {
+        id:23, name:"Full Cream Milk", category:"Dairy",
+        price:36, old:42, unit:"500 ml", rating:4.8,
+        image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600"
+    },
+    {
+        id:24, name:"Fresh Milk Bread", category:"Bakery",
+        price:40, old:48, unit:"1 loaf", rating:4.6,
+        image:"https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=600"
+    },
+    {
+        id:25, name:"Blueberry Muffins", category:"Bakery",
+        price:95, old:115, unit:"2 pieces", rating:4.8,
+        image:"https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=600"
     }
 ];
 
 let cart = JSON.parse(localStorage.getItem("smartCart")) || [];
 let wishlist = JSON.parse(localStorage.getItem("smartWishlist")) || [];
+let orders = JSON.parse(localStorage.getItem("smartOrders")) || [];
 let currentCategory = "All";
 let searchTerm = "";
 let wishlistOnly = false;
@@ -948,6 +1123,7 @@ const money = amount => "₹" + amount.toLocaleString("en-IN");
 function saveData() {
     localStorage.setItem("smartCart", JSON.stringify(cart));
     localStorage.setItem("smartWishlist", JSON.stringify(wishlist));
+    localStorage.setItem("smartOrders", JSON.stringify(orders));
 }
 
 function renderProducts() {
@@ -1155,41 +1331,213 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
         return;
     }
 
-    const orderNumber = "SM" + Math.floor(100000 + Math.random()*900000);
+    const subtotal = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + product.price * item.qty;
+    }, 0);
 
-    alert(
-        "ORDER CONFIRMED!\\n\\n" +
-        "Thank you, " + name + "!\\n" +
-        "Demo Order ID: " + orderNumber + "\\n\\n" +
-        "This is a demo only. No real order or payment was made."
-    );
+    const delivery = subtotal === 0 || subtotal >= 499 ? 0 : 40;
+    const orderNumber = "SM" + Math.floor(100000 + Math.random() * 900000);
+
+    const orderedItems = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+
+        return {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            qty: item.qty,
+            unit: product.unit,
+            image: product.image
+        };
+    });
+
+    orders.unshift({
+        id: orderNumber,
+        date: new Date().toLocaleString("en-IN"),
+        customer: name,
+        phone: phone,
+        address: address,
+        items: orderedItems,
+        total: subtotal + delivery,
+        status: "Order Placed"
+    });
 
     cart = [];
     saveData();
     updateCart();
+    renderOrders();
     closeCheckout();
     closeCart();
     this.reset();
+    scrollToOrders();
+
+    showToast("Order placed! You can track it in My Orders.");
 });
+
+function renderOrders() {
+    const container = document.getElementById("ordersList");
+
+    if (!orders.length) {
+        container.innerHTML = `
+            <div class="order-empty">
+                <div style="font-size:38px">🛍️</div>
+                <h3 style="margin:8px 0">No orders yet</h3>
+                <p>Your placed orders will appear here.</p>
+            </div>`;
+        return;
+    }
+
+    const stages = [
+        "Order Placed",
+        "Processing",
+        "Out for Delivery",
+        "Delivered"
+    ];
+
+    container.innerHTML = orders.map(order => {
+        const stageIndex = Math.max(0, stages.indexOf(order.status));
+
+        const itemsMarkup = order.items.map(item => `
+            <div class="order-products">
+                <img src="${item.image}" alt="${item.name}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100?text=Product'">
+
+                <div class="order-product-text">
+                    <strong>${item.name}</strong>
+                    <span>${item.qty} × ${money(item.price)} · ${item.unit}</span>
+                </div>
+
+                <strong>${money(item.price * item.qty)}</strong>
+            </div>
+        `).join("");
+
+        return `
+            <article class="order-card">
+                <div class="order-top">
+                    <div>
+                        <div class="order-id">Order #${order.id}</div>
+                        <div class="order-date">Placed on ${order.date}</div>
+                    </div>
+
+                    <span class="status-pill ${order.status === "Delivered" ? "delivered" : ""}">
+                        ${order.status === "Delivered" ? "✓ " : ""}${order.status}
+                    </span>
+                </div>
+
+                ${itemsMarkup}
+
+                <div class="order-progress">
+                    ${stages.map((stage, index) =>
+                        `<span class="${index <= stageIndex ? "done" : ""}" title="${stage}"></span>`
+                    ).join("")}
+                </div>
+
+                <div style="font-size:11px;color:var(--muted);margin-top:7px">
+                    ${order.status === "Delivered"
+                        ? "Your order has been marked as delivered."
+                        : "Current status: " + order.status}
+                </div>
+
+                <div class="order-bottom">
+                    <div>
+                        <div style="font-size:11px;color:var(--muted)">Order total</div>
+                        <div class="order-total">${money(order.total)}</div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="order-action"
+                                onclick="viewOrderDetails('${order.id}')">
+                            Order Details
+                        </button>
+
+                        ${order.status !== "Delivered"
+                            ? `<button class="order-action primary"
+                                onclick="advanceDemoOrder('${order.id}')">
+                                Update Demo Status
+                               </button>`
+                            : ""}
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function viewOrderDetails(orderId) {
+    const order = orders.find(item => item.id === orderId);
+    if (!order) return;
+
+    const itemLines = order.items.map(item =>
+        `${item.name} × ${item.qty} — ${money(item.price * item.qty)}`
+    ).join("\n");
+
+    alert(
+        "ORDER DETAILS\n\n" +
+        "Order ID: " + order.id +
+        "\nStatus: " + order.status +
+        "\n\nItems:\n" + itemLines +
+        "\n\nCustomer: " + order.customer +
+        "\nDelivery address: " + order.address +
+        "\nTotal: " + money(order.total)
+    );
+}
+
+function advanceDemoOrder(orderId) {
+    const order = orders.find(item => item.id === orderId);
+    if (!order) return;
+
+    const stages = [
+        "Order Placed",
+        "Processing",
+        "Out for Delivery",
+        "Delivered"
+    ];
+
+    const currentIndex = stages.indexOf(order.status);
+
+    if (currentIndex < stages.length - 1) {
+        order.status = stages[currentIndex + 1];
+
+        saveData();
+        renderOrders();
+
+        showToast("Demo status updated: " + order.status);
+    }
+}
+
+function scrollToOrders() {
+    document.getElementById("myOrders").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
 function toggleDark() {
     document.body.classList.toggle("dark");
-    localStorage.setItem("smartDark", document.body.classList.contains("dark"));
+
+    localStorage.setItem(
+        "smartDark",
+        document.body.classList.contains("dark")
+    );
 }
 
 function showToast(message) {
     const toast = document.getElementById("toast");
+
     toast.textContent = message;
     toast.classList.add("show");
 
     clearTimeout(window.toastTimer);
+
     window.toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    },2200);
+    }, 2200);
 }
 
 function scrollToProducts() {
-    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+    document.getElementById("shop").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
 document.getElementById("searchInput").addEventListener("input", function() {
@@ -1203,6 +1551,7 @@ if (localStorage.getItem("smartDark") === "true") {
 
 renderProducts();
 updateCart();
+renderOrders();
 </script>
 
 </body>
